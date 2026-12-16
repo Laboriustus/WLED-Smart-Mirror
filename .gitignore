@@ -3,7 +3,4 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
-node_modules/
-build_output/
-__pycache__/
-*.pyc
+build_output/map/
