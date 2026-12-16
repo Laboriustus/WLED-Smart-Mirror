@@ -1,0 +1,4 @@
+{
+  "name": "flight_radar",
+  "build": { "libArchive": false }
+}

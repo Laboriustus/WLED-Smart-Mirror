@@ -1,0 +1,4 @@
+{
+  "name": "weather_radar",
+  "build": { "libArchive": false }
+}

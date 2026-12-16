@@ -1,0 +1,4 @@
+{
+  "name": "departures",
+  "build": { "libArchive": false }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "LDR_autobrightness",
+  "build": {
+    "libArchive": false
+  }
+}

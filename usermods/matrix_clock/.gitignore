@@ -1,0 +1,16 @@
+# PlatformIO / build output
+.pio/
+.vscode/
+*.bin
+*.elf
+*.map
+
+# Editor and OS files
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Never commit WLED config or credentials
+cfg.json
+wsec.json

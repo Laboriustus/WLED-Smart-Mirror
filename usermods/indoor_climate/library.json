@@ -1,0 +1,4 @@
+{
+  "name": "indoor_climate",
+  "build": { "libArchive": false }
+}

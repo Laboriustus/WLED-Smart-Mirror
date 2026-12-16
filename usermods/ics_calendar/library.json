@@ -1,0 +1,4 @@
+{
+  "name": "ics_calendar",
+  "build": { "libArchive": false }
+}

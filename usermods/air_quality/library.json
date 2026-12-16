@@ -1,0 +1,4 @@
+{
+  "name": "air_quality",
+  "build": { "libArchive": false }
+}
