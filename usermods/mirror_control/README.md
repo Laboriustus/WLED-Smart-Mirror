@@ -2,7 +2,9 @@
 
 Steuert die 64x64-Effekte (Uhr, Wetter, Radar, Flugradar, Luft & Pollen, Raumklima, Abfahrten,
 Kalender) mit dem Gestensensor **PAJ7620U2** und schaltet nachts in einem einstellbaren
-Zeitfenster den **Nachtmodus** ein. Die Helligkeit bleibt automatisch (LDR AutoBrightness).
+Zeitfenster den **Nachtmodus** ein. Optional schaltet ein mmWave-Radar **DFRobot C4002** das
+Display an, wenn jemand den Raum betritt, und aus, wenn niemand mehr da ist. Die Helligkeit bleibt
+automatisch (LDR AutoBrightness).
 
 ## Gesten (Standardbelegung)
 
@@ -36,6 +38,21 @@ ohne ihn verwendet.
   Spionspiegel kann die Erkennung deutlich schlechter sein: vor dem Einbau ausprobieren.
 - Ohne Sensor läuft der Rest weiter; er wird alle 10 s neu gesucht. Status auf der Info-Seite.
 
+## Radarsensor C4002 (optional)
+
+- Anschluss: VIN an 5 V (3,6–5,5 V), GND, **TX des C4002 an `radarRx`**, **RX des C4002 an `radarTx`**.
+  Beide Pins müssen eingetragen sein; mit −1 ist das Radar aus. Der OUT-Pin wird nicht gebraucht.
+- Verbindung über die zweite serielle Schnittstelle (`Serial2`, 115200 Baud). Beim Start und
+  immer, wenn 5 s keine Daten kommen, wird der Sensor auf eine Meldung pro Sekunde eingestellt.
+- Betritt jemand den Raum (Bewegung oder ruhende Person), geht das Display an. Wurde `absentSeconds`
+  lang niemand erkannt, geht es aus. Geschaltet wird nur beim Betreten und Verlassen: Wer das
+  Display per Geste ausschaltet, während er im Raum ist, behält es aus.
+- Ohne Daten vom Sensor wird nichts geschaltet. Status auf der Info-Seite (Radarsensor, Raum).
+- 24-GHz-Radar geht durch Glas und Kunststoff, eine metallische Spiegelbeschichtung (Spionspiegel)
+  kann das Signal aber stark dämpfen: vor dem Einbau ausprobieren.
+- Der Lichtsensor des C4002 wird nicht genutzt: er misst nur 0–50 Lux, in einem beleuchteten Raum
+  ist er damit ständig am Anschlag. Zum Dimmen bleibt der LDR die bessere Wahl.
+
 ## Einstellungen (Einstellungen → Usermods → MirrorControl)
 
 | Feld | Standard | Bedeutung |
@@ -49,6 +66,9 @@ ohne ihn verwendet.
 | nightStart / nightEnd | 22:00 / 06:30 | Zeitfenster (HH:MM) |
 | wakeSeconds | 30 | Dauer von „aufwecken“ |
 | homeSeconds | 60 | nachts zurück zur Startanzeige nach so vielen Sekunden ohne Geste (0 = nie) |
+| presenceOn | an | Radar schaltet das Display an/aus |
+| radarRx / radarTx | −1 / −1 | Pins zum C4002 (an dessen TX / RX) |
+| absentSeconds | 60 | so viele Sekunden niemand erkannt, dann Display aus (10–3600) |
 
 ## Test ohne Sensor
 
