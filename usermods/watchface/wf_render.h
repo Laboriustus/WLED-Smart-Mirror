@@ -121,6 +121,7 @@ class Renderer {
   float   lat = 50.7753f, lon = 6.0839f;
   int     ldrRaw = -1;          // 0..4095, -1 = kein Sensor
   int     nightLdr = 30;        // darunter roter Nachtmodus (0 = aus)
+  int8_t  nightCtl = -1;        // Nachtmodus von mirror_control: -1 = nicht vorhanden (dann Lichtsensor), 0/1
 
   // Zustand fuer die Info-Seite
   float   elevation = 0;        // Sonnenhoehe
@@ -135,8 +136,9 @@ class Renderer {
     // Raumlicht (logarithmisch, wie das Auge) weich nachfuehren
     float target = ldrRaw >= 0 ? clamp01(log10f(1.f + ldrRaw) / log10f(4096.f)) : 0.6f;
     light += (target - light) * clamp01(dt / 2.5f);
-    // Nachtmodus mit Hysterese, Ueberblendung ~1,5 s
-    if (nightLdr > 0 && ldrRaw >= 0) {
+    // Nachtmodus: vom Zeitfenster (mirror_control), sonst Lichtsensor mit Hysterese; Ueberblendung ~1,5 s
+    if (nightCtl >= 0) redOn = nightCtl == 1;
+    else if (nightLdr > 0 && ldrRaw >= 0) {
       if (ldrRaw < nightLdr) redOn = true;
       else if (ldrRaw > nightLdr + nightLdr / 2 + 5) redOn = false;
     } else redOn = false;

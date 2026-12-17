@@ -36,6 +36,9 @@ Der Effekt nutzt den Messwert des Usermods **LDR AutoBrightness** (oder einen ei
 - **sehr dunkel** (Wert unter `nightLdr`): roter **Nachtmodus** wie *StandBy* am iPhone:
   schwarzer Hintergrund, gedämpft rote Ziffern, damit das Licht nachts nicht blendet
 
+Ist der Usermod **Spiegelsteuerung** (`mirror_control`) eingebunden, kommt der Nachtmodus
+stattdessen aus dessen Zeitfenster (z. B. 22:00–06:30); `nightLdr` wird dann nicht verwendet.
+
 Der aktuelle Sensorwert steht auf der Info-Seite unter „LDR Sensor (Rohwert)“, die gewählte
 Stimmung unter „Uhr“.
 

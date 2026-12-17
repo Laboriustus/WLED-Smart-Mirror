@@ -1,0 +1,4 @@
+{
+  "name": "mirror_control",
+  "build": { "libArchive": false }
+}

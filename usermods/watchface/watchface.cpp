@@ -7,6 +7,7 @@
 //  - Eigener WLED-Effekt "Uhr"; kein Netzwerkzugriff (Uhrzeit per NTP von WLED)
 // ============================================================================
 #include "wled.h"
+#include "um_gesture.h"
 #include <new>
 #include <esp_heap_caps.h>
 #include "wf_render.h"
@@ -61,6 +62,7 @@ class WatchfaceUsermod : public Usermod {
     rend->german   = german;
     rend->showSun  = showSun;
     rend->nightLdr = nightLdr;
+    rend->nightCtl = um_night;
     rend->lat      = latitude;
     rend->lon      = longitude;
     rend->ldrRaw   = readLdr();
@@ -140,7 +142,7 @@ class WatchfaceUsermod : public Usermod {
   }
 
   void appendConfigData(Print& s) override {
-    s.print(F("addInfo('Watchface:nightLdr',1,'Lichtwert (0-4095), darunter roter Nachtmodus; 0 = aus. Aktueller Wert: siehe Info-Seite');"));
+    s.print(F("addInfo('Watchface:nightLdr',1,'Lichtwert (0-4095), darunter roter Nachtmodus; 0 = aus. Aktueller Wert: siehe Info-Seite. Nur ohne Usermod MirrorControl, sonst gilt dessen Zeitfenster');"));
     s.print(F("addInfo('Watchface:ldrPin',1,'-1 = Wert vom Usermod LDR AutoBrightness');"));
     s.print(F("addInfo('Watchface:showSun',1,'n&auml;chster Sonnenauf-/untergang unter der Uhrzeit');"));
   }
